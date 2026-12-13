@@ -12,15 +12,15 @@ interface Project {
 }
 
 const projects: Project[] = [
-  { id: 1, title: 'UES', bgColor: '#0a0a1a', logo: '/logo/1.png' },
-  { id: 2, title: 'Gamestein', bgColor: '#0d0014', logo: '/logo/2.png' },
-  { id: 3, title: 'Bionluk', bgColor: '#0a0b14', logo: '/logo/3.png' },
-  { id: 5, title: 'Takeover', bgColor: '#1a000a', logo: '/logo/Takeover.png' },
-  { id: 6, title: 'Célenoir', bgColor: '#0a0a1a', logo: '/logo/Celenoir.png' },
-  { id: 7, title: 'Molecube', bgColor: '#141400', logo: '/logo/Molecube.png' },
-  { id: 8, title: 'Unity Asset Store', bgColor: '#101010', logo: '/logo/UnityAssetStore.png' },
-  { id: 4, title: 'İbraş', bgColor: '#1a0a00', logo: '/logo/4.png' },
   { id: 9, title: 'Frame Agent', bgColor: '#1b1a10', logo: '/frameagent/icon.jpg', cover: true },
+  { id: 4, title: 'İbraş', bgColor: '#1a0a00', logo: '/logo/4.png' },
+  { id: 8, title: 'Unity Asset Store', bgColor: '#101010', logo: '/logo/UnityAssetStore.png' },
+  { id: 7, title: 'Molecube', bgColor: '#141400', logo: '/logo/Molecube.png' },
+  { id: 6, title: 'Célenoir', bgColor: '#0a0a1a', logo: '/logo/Celenoir.png' },
+  { id: 5, title: 'Takeover', bgColor: '#1a000a', logo: '/logo/Takeover.png' },
+  { id: 3, title: 'Bionluk', bgColor: '#0a0b14', logo: '/logo/3.png' },
+  { id: 2, title: 'Gamestein', bgColor: '#0d0014', logo: '/logo/2.png' },
+  { id: 1, title: 'UES', bgColor: '#0a0a1a', logo: '/logo/1.png' },
 ];
 
 const FRAME_AGENT_LINKS = {

@@ -1652,16 +1652,20 @@ canvas {
   cursor: crosshair;
 }
 
+@media (hover: hover) {
 .render-card:hover {
   border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-5px);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
 }
+}
 
+@media (hover: hover) {
 .render-card.molecube-card:hover {
   transform: none !important;
   border: 1px solid #ffffff !important;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
 }
 
 .about-bio-wrapper {
@@ -1718,12 +1722,16 @@ canvas {
   transition: transform 0.5s ease;
 }
 
+@media (hover: hover) {
 .render-card:hover .render-card-img {
   transform: scale(1.05);
 }
+}
 
+@media (hover: hover) {
 .render-card.molecube-card:hover .render-card-img {
   transform: none !important;
+}
 }
 
 .fallback-render {
@@ -1754,8 +1762,10 @@ canvas {
 }
 
 /* Hover durumunda üstteki (texture) yok olur, alttaki (clay) parlar */
+@media (hover: hover) {
 .hover-swap-card:hover .img-default {
   opacity: 0;
+}
 }
 
 .scratch-hint {
@@ -2327,5 +2337,145 @@ canvas {
     bottom: max(1.5rem, env(safe-area-inset-bottom));
     padding: 0 1.5rem;
     font-size: 0.58rem;
+  }
+}
+
+/* =============================================
+   RENDER MODAL — layout fixes
+   ============================================= */
+
+.render-cards-grid {
+  overscroll-behavior: contain;
+}
+
+.render-modal-content {
+  overscroll-behavior: contain;
+}
+
+.render-swap-hint {
+  padding: 1rem 2.5rem 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.render-swap-hint + .render-cards-grid {
+  padding-top: 1rem;
+}
+
+/* Clay/texture swap: tap toggles on touch, hover on desktop */
+.hover-swap-card {
+  cursor: pointer;
+}
+
+.hover-swap-card .img-default {
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.hover-swap-card.show-clay .img-default {
+  opacity: 0;
+}
+
+.swap-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 4;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .swap-badge {
+    display: none;
+  }
+}
+
+/* Célenoir: tek büyük kazıma alanı */
+.render-cards-grid.grid-single {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
+/* Molecube: dikey (9:16) görseller kesilmesin */
+.render-cards-grid.grid-portrait {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.render-cards-grid.grid-portrait .render-card {
+  aspect-ratio: 9 / 16;
+}
+
+/* Unity Asset Store: yatay (16:9) görseller kesilmesin */
+.render-cards-grid.grid-wide {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.render-cards-grid.grid-wide .render-card {
+  aspect-ratio: 16 / 9;
+}
+
+/* Gamestein karakterleri: 3D model penceresi büyük olsun */
+.render-cards-grid.grid-models {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+
+.render-cards-grid.grid-models .render-card {
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 768px) {
+  .render-swap-hint {
+    padding: 0.75rem 1rem 0;
+    font-size: 0.75rem;
+  }
+
+  .render-swap-hint + .render-cards-grid {
+    padding-top: 0.75rem;
+  }
+
+  .render-cards-grid.grid-single,
+  .render-cards-grid.grid-wide,
+  .render-cards-grid.grid-models {
+    grid-template-columns: 1fr;
+  }
+
+  .render-cards-grid.grid-portrait {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Kısa içerikli pencereler de ekranda dengeli dursun */
+  .render-modal-content {
+    min-height: 55svh;
+  }
+}
+
+/* Az görselli pencerelerde kartlar sola yığılmasın, ortalansın */
+@media (min-width: 769px) {
+  .render-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+    justify-content: center;
+  }
+
+  .render-cards-grid.grid-3x2 {
+    grid-template-columns: repeat(3, minmax(0, 340px));
+  }
+
+  .render-cards-grid.grid-portrait {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 240px));
+  }
+
+  .render-cards-grid.grid-wide {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .render-cards-grid.grid-models {
+    grid-template-columns: repeat(auto-fit, minmax(340px, 520px));
   }
 }

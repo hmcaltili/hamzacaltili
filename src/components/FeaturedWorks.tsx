@@ -40,6 +40,20 @@ const projectLinks: Record<number, string> = {
   9: FRAME_AGENT_LINKS.appStore
 };
 
+function SwapCard({ clay, texture, alt }: { clay: string; texture: string; alt: string }) {
+  const [showClay, setShowClay] = useState(false);
+  return (
+    <div
+      className={`render-card hover-swap-card molecube-card ${showClay ? 'show-clay' : ''}`}
+      onClick={() => setShowClay((v) => !v)}
+    >
+      <img src={clay} alt={`${alt} clay`} className="render-card-img img-hover" loading="lazy" decoding="async" />
+      <img src={texture} alt={alt} className="render-card-img img-default" loading="lazy" decoding="async" />
+      <span className="swap-badge">{showClay ? 'CLAY' : 'TEXTURE'}</span>
+    </div>
+  );
+}
+
 function FrameAgentDetail({ lang }: { lang: Lang }) {
   const fa = translations[lang].work.frameAgent;
   return (
@@ -229,6 +243,13 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelectedProject(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedProject]);
 
   useEffect(() => {
     if (selectedProject) {
@@ -426,42 +447,39 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
               {selectedProject.id === 9 && <FrameAgentDetail lang={lang} />}
 
               {selectedProject.id !== 9 && (
-              <div className={`render-cards-grid ${selectedProject?.id === 5 ? 'grid-3x2' : ''}`}>
+              <>
+              {[1, 2, 3, 4, 5, 7].includes(selectedProject.id) && !(selectedProject.id === 2 && gamesteinCategory === 'characters') && (
+                <p className="render-swap-hint">{t.work.swapHint}</p>
+              )}
+              <div className={`render-cards-grid ${{
+                5: 'grid-3x2',
+                6: 'grid-single',
+                7: 'grid-portrait',
+                8: 'grid-wide',
+              }[selectedProject.id] ?? ''} ${selectedProject.id === 2 && gamesteinCategory === 'characters' ? 'grid-models' : ''}`}>
                 {selectedProject.id === 1 && Array.from({ length: 11 }, (_, i) => i + 1).map((num) => (
-                  <div key={`ues-${num}`} className="render-card hover-swap-card molecube-card">
-                    <img src={`/renders/ues/${num}clay.png`} alt={`UES Clay ${num}`} className="render-card-img img-hover" />
-                    <img src={`/renders/ues/${num}texture.png`} alt={`UES Texture ${num}`} className="render-card-img img-default" />
-                  </div>
+                  <SwapCard key={`ues-${num}`} clay={`/renders/ues/${num}clay.png`} texture={`/renders/ues/${num}texture.png`} alt={`UES ${num}`} />
                 ))}
 
                 {selectedProject.id === 6 && <ScratchReveal claySrc="/renders/clay.png" textureSrc="/renders/texture.png" lang={lang} />}
 
                 {selectedProject.id === 4 && [1, 2, 3].map((num) => (
-                  <div key={`ibras-${num}`} className="render-card hover-swap-card molecube-card">
-                    <img src={`/renders/ibras/${num}clay.png`} alt={`İbraş Clay ${num}`} className="render-card-img img-hover" />
-                    <img src={`/renders/ibras/${num}texture.png`} alt={`İbraş Texture ${num}`} className="render-card-img img-default" />
-                  </div>
+                  <SwapCard key={`ibras-${num}`} clay={`/renders/ibras/${num}clay.png`} texture={`/renders/ibras/${num}texture.png`} alt={`İbraş ${num}`} />
                 ))}
 
                 {selectedProject.id === 2 && (
                   <>
                     {gamesteinCategory === 'buildings' && Array.from({ length: 16 }, (_, i) => i + 12).map((num) => (
-                      <div key={`gs-buildings-${num}`} className="render-card molecube-card hover-swap-card">
-                        <img src={`/renders/gamestein/buildings/${num}clay.png`} alt={`Building Clay ${num}`} className="render-card-img img-hover" />
-                        <img src={`/renders/gamestein/buildings/${num}texture.png`} alt={`Building Texture ${num}`} className="render-card-img img-default" />
-                      </div>
+                      <SwapCard key={`gs-buildings-${num}`} clay={`/renders/gamestein/buildings/${num}clay.png`} texture={`/renders/gamestein/buildings/${num}texture.png`} alt={`Building ${num}`} />
                     ))}
                     {gamesteinCategory === 'fruits' && Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
-                      <div key={`gs-fruits-${num}`} className="render-card molecube-card hover-swap-card">
-                        <img src={`/renders/gamestein/fruits/f${num}clay.png`} alt={`Fruit Clay ${num}`} className="render-card-img img-hover" />
-                        <img src={`/renders/gamestein/fruits/f${num}texture.png`} alt={`Fruit Texture ${num}`} className="render-card-img img-default" />
-                      </div>
+                      <SwapCard key={`gs-fruits-${num}`} clay={`/renders/gamestein/fruits/f${num}clay.png`} texture={`/renders/gamestein/fruits/f${num}texture.png`} alt={`Fruit ${num}`} />
                     ))}
                     {gamesteinCategory === 'characters' && [
                       { title: "Michi(Gamestein)", id: "710b17560c004022bf272d69eae0cc69" },
                       { title: "Mano(Gamestein)", id: "60ccfedcd1184282aa75bbde7702403a" }
                     ].map((model) => (
-                      <div key={model.id} className="render-card molecube-card" style={{ cursor: 'default' }}>
+                      <div key={model.id} className="render-card molecube-card sketchfab-card" style={{ cursor: 'default' }}>
                         <iframe title={model.title} src={`https://sketchfab.com/models/${model.id}/embed?autostart=1&preload=1`} allowFullScreen allow="autoplay; fullscreen; xr-spatial-tracking; web-share" style={{ width: '100%', height: '100%', border: 'none' }} />
                       </div>
                     ))}
@@ -469,10 +487,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                 )}
 
                 {selectedProject.id === 3 && [1, 2, 3, 4, 5].map((num) => (
-                  <div key={`bionluk-${num}`} className="render-card molecube-card hover-swap-card">
-                    <img src={`/renders/bionluk/${num}clay.png`} alt={`Bionluk Clay ${num}`} className="render-card-img img-hover" />
-                    <img src={`/renders/bionluk/${num}texture.png`} alt={`Bionluk Texture ${num}`} className="render-card-img img-default" />
-                  </div>
+                  <SwapCard key={`bionluk-${num}`} clay={`/renders/bionluk/${num}clay.png`} texture={`/renders/bionluk/${num}texture.png`} alt={`Bionluk ${num}`} />
                 ))}
 
                 {selectedProject.id === 5 && [
@@ -483,25 +498,20 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                   { name: 'fridge', tex: '_texture', clay: '_clay' },
                   { name: 'corner', tex: '_texture', clay: '_clay' }
                 ].map((item) => (
-                  <div key={`takeover-${item.name}`} className="render-card molecube-card hover-swap-card">
-                    <img src={`/renders/takeover/${item.name}${item.clay}.png`} alt={`${item.name} Clay`} className="render-card-img img-hover" />
-                    <img src={`/renders/takeover/${item.name}${item.tex}.png`} alt={`${item.name} Texture`} className="render-card-img img-default" />
-                  </div>
+                  <SwapCard key={`takeover-${item.name}`} clay={`/renders/takeover/${item.name}${item.clay}.png`} texture={`/renders/takeover/${item.name}${item.tex}.png`} alt={item.name} />
                 ))}
 
                 {selectedProject.id === 7 && ['batman', 'fc', 'harry', 'starwars'].map((name) => (
-                  <div key={`molecube-${name}`} className="render-card molecube-card hover-swap-card">
-                    <img src={`/renders/Molecube/${name}_clay.png`} alt={`${name} Clay`} className="render-card-img img-hover" />
-                    <img src={`/renders/Molecube/${name}.png`} alt={`${name} Texture`} className="render-card-img img-default" />
-                  </div>
+                  <SwapCard key={`molecube-${name}`} clay={`/renders/Molecube/${name}_clay.png`} texture={`/renders/Molecube/${name}.png`} alt={name} />
                 ))}
 
                 {selectedProject.id === 8 && [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((num) => (
                   <div key={`unity-${num}`} className="render-card">
-                    <img src={`/renders/unity/${num}.png`} alt={`Unity Render ${num}`} className="render-card-img" />
+                    <img src={`/renders/unity/${num}.png`} alt={`Unity Render ${num}`} className="render-card-img" loading="lazy" decoding="async" />
                   </div>
                 ))}
               </div>
+              </>
               )}
             </motion.div>
           </motion.div>

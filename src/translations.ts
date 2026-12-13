@@ -19,6 +19,7 @@ export const translations = {
       colorize: "COLORIZE MY RENDER",
       thanks: "THANK YOU",
       swipeHint: "Swipe or tap the arrows",
+      swapHint: "Hover or tap a render to see its clay version",
       open: "Open",
       frameAgent: {
         tag: "My Game · Solo Developer",
@@ -72,6 +73,7 @@ export const translations = {
       colorize: "RENDERIMI RENKLENDİR",
       thanks: "TEŞEKKÜRLER",
       swipeHint: "Kaydır veya oklara dokun",
+      swapHint: "Clay halini görmek için render'ın üzerine gel veya dokun",
       open: "Aç",
       frameAgent: {
         tag: "Kendi Oyunum · Solo Geliştirici",

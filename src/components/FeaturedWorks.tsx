@@ -10,7 +10,20 @@ interface Project {
   logo: string;
   cover?: boolean;
   category: '2d' | '3d' | 'graphic';
+  media?: Media[];
 }
+
+interface Media {
+  src: string;
+  type: 'image' | 'video';
+  poster?: string;
+  wide?: boolean;
+  ratio: string; // CSS aspect-ratio, yerleşim yüklenmeden önce sabit kalsın
+}
+
+const g = (name: string, ratio = '4 / 5'): Media => ({ src: `/graphic/${name}.jpg`, type: 'image', ratio });
+const gv = (name: string, ratio = '9 / 16'): Media => ({ src: `/graphic/${name}.mp4`, type: 'video', poster: `/graphic/${name}.jpg`, ratio });
+const gw = (name: string): Media => ({ ...g(name, '1600 / 667'), wide: true });
 
 type Filter = 'all' | '2d' | '3d' | 'graphic';
 
@@ -24,6 +37,21 @@ const projects: Project[] = [
   { id: 3, title: 'Bionluk', bgColor: '#0a0b14', logo: '/logo/3.png', category: '3d' },
   { id: 2, title: 'Gamestein', bgColor: '#0d0014', logo: '/logo/2.png', category: '3d' },
   { id: 1, title: 'UES', bgColor: '#0a0a1a', logo: '/logo/1.png', category: '3d' },
+  // Graphic design
+  { id: 10, title: 'Skylux Lounge', bgColor: '#111', logo: '/graphic/covers/skylux.jpg', cover: true, category: 'graphic',
+    media: [gv('skylux-1'), gv('skylux-2'), gv('skylux-3'), gv('skylux-4')] },
+  { id: 11, title: 'Prusa Muhallebicisi', bgColor: '#111', logo: '/graphic/covers/prusa.jpg', cover: true, category: 'graphic',
+    media: [g('prusa-1'), gv('prusa-video', '4 / 5')] },
+  { id: 12, title: 'Enna Suits Hotel', bgColor: '#111', logo: '/graphic/covers/enna.jpg', cover: true, category: 'graphic',
+    media: [gw('enna-1'), gw('enna-2'), gv('enna-video')] },
+  { id: 13, title: 'Bursa Balıkçısı', bgColor: '#111', logo: '/graphic/covers/bursa-balikcisi.jpg', cover: true, category: 'graphic',
+    media: [g('bursa-balikcisi-1'), gv('bursa-balikcisi-video')] },
+  { id: 14, title: 'Krizpi', bgColor: '#111', logo: '/graphic/covers/krizpi.jpg', cover: true, category: 'graphic',
+    media: [g('krizpi-1'), g('krizpi-2')] },
+  { id: 15, title: 'Özolgun Çiftliği', bgColor: '#111', logo: '/graphic/covers/ozolgun.jpg', cover: true, category: 'graphic',
+    media: [g('ozolgun-1')] },
+  { id: 16, title: 'Yeşil Panjurlu Villa', bgColor: '#111', logo: '/graphic/covers/yesil-panjurlu.jpg', cover: true, category: 'graphic',
+    media: [g('yesil-panjurlu-1', '9 / 16')] },
 ];
 
 const FRAME_AGENT_LINKS = {
@@ -52,6 +80,27 @@ function SwapCard({ clay, texture, alt }: { clay: string; texture: string; alt: 
       <img src={clay} alt={`${alt} clay`} className="render-card-img img-hover" loading="lazy" decoding="async" />
       <img src={texture} alt={alt} className="render-card-img img-default" loading="lazy" decoding="async" />
       <span className="swap-badge">{showClay ? 'CLAY' : 'TEXTURE'}</span>
+    </div>
+  );
+}
+
+function MediaItem({ m, alt }: { m: Media; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+  if (m.type === 'image') {
+    return (
+      <div className={`media-item ${m.wide ? 'wide' : ''}`} style={{ aspectRatio: m.ratio }}>
+        <img src={m.src} alt={alt} loading="lazy" decoding="async" />
+      </div>
+    );
+  }
+  return (
+    <div className="media-item media-video" style={{ aspectRatio: m.ratio }} onClick={() => {
+      const v = ref.current; if (!v) return;
+      v.muted = !v.muted; setMuted(v.muted); if (v.paused) v.play();
+    }}>
+      <video ref={ref} src={m.src} poster={m.poster} autoPlay muted loop playsInline preload="metadata" />
+      <span className="media-sound">{muted ? '🔇' : '🔊'}</span>
     </div>
   );
 }
@@ -482,7 +531,15 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
 
               {selectedProject.id === 9 && <FrameAgentDetail lang={lang} />}
 
-              {selectedProject.id !== 9 && (
+              {selectedProject.media && (
+                <div className="media-scroll">
+                  <div className="media-grid">
+                    {selectedProject.media.map((m) => <MediaItem key={m.src} m={m} alt={selectedProject.title} />)}
+                  </div>
+                </div>
+              )}
+
+              {selectedProject.id !== 9 && !selectedProject.media && (
               <>
               {[1, 2, 3, 4, 5, 7].includes(selectedProject.id) && !(selectedProject.id === 2 && gamesteinCategory === 'characters') && (
                 <p className="render-swap-hint">{t.work.swapHint}</p>

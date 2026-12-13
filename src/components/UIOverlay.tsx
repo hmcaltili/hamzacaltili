@@ -295,8 +295,8 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
                     <button className={`lang-btn ${lang === 'en' ? 'active' : ''}`} onClick={() => setLang('en')}>EN</button>
                   </div>
                   <a 
-                    href="/CV/Hamza_Caltili_CV.pdf" 
-                    download="Hamza_Caltili_CV.pdf" 
+                    href="/CV/Hamza_Caltili_3D_Artist_CV.pdf" 
+                    download="Hamza_Caltili_3D_Artist_CV.pdf" 
                     className="mobile-resume-link"
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -354,8 +354,8 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
               </button>
             </div>
             <a 
-              href="/CV/Hamza_Caltili_CV.pdf" 
-              download="Hamza_Caltili_CV.pdf" 
+              href="/CV/Hamza_Caltili_3D_Artist_CV.pdf" 
+              download="Hamza_Caltili_3D_Artist_CV.pdf" 
               className="resume-link"
             >
               {t.nav.resume}

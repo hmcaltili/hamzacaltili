@@ -51,7 +51,7 @@ export const translations = {
     },
     about: {
       title: "ABOUT",
-      bio1: "I’m Hamza Mücahit Çaltılı, a 3D Artist with about four years of active experience in the 3D art world.",
+      bio1: "I’m Hamza Mücahit Çaltılı, a 3D Artist and Graphic Designer with over five years of active experience. Since 2020 I’ve been freelancing on Upwork, Fiverr and Bionluk, designing social media posts, motion posts, banners and packaging for restaurants, hotels and other brands.",
       bio2: "I don't just build models; I am passionate about the entire technical pipeline, from rigging to animation, and I truly enjoy sharing that knowledge through teaching. Throughout my career, I’ve worked on a diverse range of projects—from educational games and NFT collections to hybrid-casual mobile titles. I thrive in collaborative environments where I can work closely with game designers to produce optimized, high-quality low-poly assets that enhance the overall player experience.",
       bio3: "I am excited about the possibility of bringing my technical skills and creative energy to your team. You can find examples of my work on Work Section. By the way, my favorite game is Five Nights at Freddy's :)",
       bio4: "I look forward to hearing from you!",
@@ -114,7 +114,7 @@ export const translations = {
     },
     about: {
       title: "HAKKIMDA",
-      bio1: "Ben Hamza Mücahit Çaltılı, 3D sanat dünyasında yaklaşık dört yıllık aktif deneyime sahip bir 3D Sanatçısıyım.",
+      bio1: "Ben Hamza Mücahit Çaltılı; beş yılı aşkın aktif deneyime sahip bir 3D Sanatçısı ve Grafik Tasarımcıyım. 2020'den beri Upwork, Fiverr ve Bionluk üzerinden freelance çalışıyor; restoranlar, oteller ve farklı markalar için sosyal medya tasarımları, hareketli postlar, banner'lar ve ambalajlar hazırlıyorum.",
       bio2: "Sadece modelleme yapmıyorum; rigging'den animasyona kadar tüm teknik süreçlere tutkuyla bağlıyım ve bu bilgiyi öğretmekten gerçekten keyif alıyorum. Kariyerim boyunca eğitici oyunlardan NFT koleksiyonlarına, hybrid-casual mobil oyunlara kadar çeşitli projelerde yer aldım. Oyun tasarımcılarıyla yakın çalışarak genel oyuncu deneyimini geliştiren, optimize edilmiş ve yüksek kaliteli low-poly varlıklar ürettiğim iş birliğine dayalı ortamlarda kendimi buluyorum.",
       bio3: "Teknik becerilerimi ve yaratıcı enerjimi ekibinize katma olasılığı beni heyecanlandırıyor. Çalışmalarımdan örneklere İşler bölümünden ulaşabilirsiniz. Bu arada, en sevdiğim oyun Five Nights at Freddy's :)",
       bio4: "Sizden haber bekliyorum!",

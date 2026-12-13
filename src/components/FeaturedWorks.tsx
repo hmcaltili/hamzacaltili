@@ -8,6 +8,7 @@ interface Project {
   title: string;
   bgColor: string;
   logo: string;
+  cover?: boolean;
 }
 
 const projects: Project[] = [
@@ -19,7 +20,14 @@ const projects: Project[] = [
   { id: 7, title: 'Molecube', bgColor: '#141400', logo: '/logo/Molecube.png' },
   { id: 8, title: 'Unity Asset Store', bgColor: '#101010', logo: '/logo/UnityAssetStore.png' },
   { id: 4, title: 'İbraş', bgColor: '#1a0a00', logo: '/logo/4.png' },
+  { id: 9, title: 'Frame Agent', bgColor: '#1b1a10', logo: '/frameagent/icon.jpg', cover: true },
 ];
+
+const FRAME_AGENT_LINKS = {
+  appStore: 'https://apps.apple.com/app/frame-agent-hidden-objects/id6814467983',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.articgamestudio.frameagent',
+  web: 'https://playgama.com/game/frame-agent-hidden-object-puzzle',
+};
 
 const projectLinks: Record<number, string> = {
   8: "https://assetstore.unity.com/packages/3d/environments/urban/low-poly-farm-construction-pack-buildings-vehicles-326393",
@@ -28,8 +36,39 @@ const projectLinks: Record<number, string> = {
   5: "https://www.linkedin.com/company/takeover-technology/",
   2: "https://www.linkedin.com/company/gamestein/",
   4: "https://www.ibras.com/",
-  3: "https://bionluk.com/hmcaltili"
+  3: "https://bionluk.com/hmcaltili",
+  9: FRAME_AGENT_LINKS.appStore
 };
+
+function FrameAgentDetail({ lang }: { lang: Lang }) {
+  const fa = translations[lang].work.frameAgent;
+  return (
+    <div className="fa-detail">
+      <img src="/frameagent/icon.jpg" alt="Frame Agent" className="fa-icon" />
+      <div className="fa-info">
+        <span className="fa-tag">{fa.tag}</span>
+        <p className="fa-desc">{fa.desc}</p>
+        <ul className="fa-points">
+          {fa.points.map((pt) => <li key={pt}>{pt}</li>)}
+        </ul>
+        <div className="fa-stores">
+          <a href={FRAME_AGENT_LINKS.appStore} target="_blank" rel="noopener noreferrer" className="fa-store-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.47-.03-.01-2.3-.88-2.3-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+            {fa.appStore}
+          </a>
+          <a href={FRAME_AGENT_LINKS.googlePlay} target="_blank" rel="noopener noreferrer" className="fa-store-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.8-9.8L3.6 2.2zm10.6 10.6 2.9 2.9-11.6 6.6c-.3.2-.7.2-1 .1l9.7-9.6zm0-1.6L4.5 1.6c.3-.1.7-.1 1 .1l11.6 6.6-2.9 2.9zm3.8-2.2 3.3 1.9c.9.5.9 1.8 0 2.3L18 15.1 14.9 12 18 9z"/></svg>
+            {fa.googlePlay}
+          </a>
+          <a href={FRAME_AGENT_LINKS.web} target="_blank" rel="noopener noreferrer" className="fa-store-btn fa-store-btn--ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            {fa.web}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function ScratchReveal({ claySrc, textureSrc, lang }: { claySrc: string, textureSrc: string, lang: Lang }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -180,6 +219,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
   const [gamesteinCategory, setGamesteinCategory] = useState<'buildings' | 'fruits' | 'characters'>('buildings');
   const [isMobile, setIsMobile] = useState(false);
   const [mobileStackIndex, setMobileStackIndex] = useState(0);
+  const justDraggedRef = useRef(false);
 
   const t = translations[lang];
 
@@ -201,9 +241,22 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
     };
   }, [selectedProject]);
 
-  const handleMobileStackDrag = (_event: any, info: any) => {
+  const goTo = (i: number) => setMobileStackIndex(Math.max(0, Math.min(projects.length - 1, i)));
+
+  const handleCardClick = (project: Project, index: number) => {
+    if (justDraggedRef.current) return;
+    if (isMobile && index !== mobileStackIndex) {
+      goTo(index);
+      return;
+    }
+    setSelectedProject(project);
+  };
+
+  const handleMobileStackDrag = (_event: unknown, info: { offset: { x: number } }) => {
     if (!isMobile) return;
-    const threshold = 50;
+    justDraggedRef.current = true;
+    setTimeout(() => { justDraggedRef.current = false; }, 80);
+    const threshold = 40;
     if (info.offset.x < -threshold && mobileStackIndex < projects.length - 1) {
       setMobileStackIndex(prev => prev + 1);
     } else if (info.offset.x > threshold && mobileStackIndex > 0) {
@@ -248,7 +301,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                   } : {}}
                   transition={{ duration: 0.5, delay: isMobile ? 0 : index * 0.08 }}
                   viewport={{ once: true }}
-                  className={`stack-card ${isCurrent ? 'current' : ''}`}
+                  className={`stack-card ${isCurrent ? 'current' : ''} ${project.cover ? 'cover-card' : ''}`}
                   style={{
                     backgroundColor: project.bgColor,
                     marginLeft: !isMobile ? (index === 0 ? 0 : '-60px') : '0',
@@ -256,12 +309,16 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                     cursor: 'pointer',
                     position: isMobile ? 'absolute' : 'relative',
                   }}
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() => handleCardClick(project, index)}
                 >
                   <div className="card-shine" />
-                  <div className="card-logo-wrapper">
-                    <img src={project.logo} alt={project.title} className="card-logo" />
-                  </div>
+                  {project.cover ? (
+                    <img src={project.logo} alt={project.title} className="card-cover-img" draggable={false} />
+                  ) : (
+                    <div className="card-logo-wrapper">
+                      <img src={project.logo} alt={project.title} className="card-logo" draggable={false} />
+                    </div>
+                  )}
                   <div className="card-title-pill">
                     <span>{project.title}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -272,6 +329,43 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
               );
             })}
           </div>
+
+          {isMobile && (
+            <div className="stack-pager">
+              <button
+                className="stack-arrow"
+                onClick={() => goTo(mobileStackIndex - 1)}
+                disabled={mobileStackIndex === 0}
+                aria-label="Previous"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+              </button>
+              <div className="stack-pager-center">
+                <button className="stack-current-title" onClick={() => setSelectedProject(projects[mobileStackIndex])}>
+                  {projects[mobileStackIndex].title}
+                  <span className="stack-open-label">{t.work.open} ↗</span>
+                </button>
+                <div className="stack-dots">
+                  {projects.map((p, i) => (
+                    <button
+                      key={p.id}
+                      className={`stack-dot ${i === mobileStackIndex ? 'active' : ''}`}
+                      onClick={() => goTo(i)}
+                      aria-label={p.title}
+                    />
+                  ))}
+                </div>
+              </div>
+              <button
+                className="stack-arrow"
+                onClick={() => goTo(mobileStackIndex + 1)}
+                disabled={mobileStackIndex === projects.length - 1}
+                aria-label="Next"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -319,7 +413,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                     { id: 'fruits', label: t.work.categories.fruits, icon: 'M12 22c4.97 0 9-3.582 9-8s-4.03-8-9-8-9 3.582-9 8 4.03 8 9 8z M12 6V2' },
                     { id: 'characters', label: t.work.categories.characters, icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8z' }
                   ].map((cat) => (
-                    <button key={cat.id} className={`category-tab ${gamesteinCategory === cat.id ? 'active' : ''}`} onClick={() => setGamesteinCategory(cat.id as any)}>
+                    <button key={cat.id} className={`category-tab ${gamesteinCategory === cat.id ? 'active' : ''}`} onClick={() => setGamesteinCategory(cat.id as 'buildings' | 'fruits' | 'characters')}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d={cat.icon} />
                       </svg>
@@ -329,6 +423,9 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                 </div>
               )}
 
+              {selectedProject.id === 9 && <FrameAgentDetail lang={lang} />}
+
+              {selectedProject.id !== 9 && (
               <div className={`render-cards-grid ${selectedProject?.id === 5 ? 'grid-3x2' : ''}`}>
                 {selectedProject.id === 1 && Array.from({ length: 11 }, (_, i) => i + 1).map((num) => (
                   <div key={`ues-${num}`} className="render-card hover-swap-card molecube-card">
@@ -405,6 +502,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                   </div>
                 ))}
               </div>
+              )}
             </motion.div>
           </motion.div>
         )}

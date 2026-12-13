@@ -10,6 +10,7 @@ export const translations = {
     },
     entry: {
       hint: "PRESS X TO START",
+      hintTouch: "TAP X TO START",
       epilepsy1: "CONSULT A DOCTOR BEFORE USE IF YOU HAVE A HISTORY OF SEIZURES OR EPILEPSY.",
       epilepsy2: "CERTAIN LIGHT PATTERNS MAY TRIGGER SEIZURES EVEN IN PEOPLE WITH NO PRIOR HISTORY."
     },
@@ -17,6 +18,21 @@ export const translations = {
       title: "WORK",
       colorize: "COLORIZE MY RENDER",
       thanks: "THANK YOU",
+      swipeHint: "Swipe or tap the arrows",
+      open: "Open",
+      frameAgent: {
+        tag: "My Game · Solo Developer",
+        desc: "A hidden-object game where you hunt a tiny camouflaged detective agent inside world-famous paintings — Van Gogh, Vermeer, Hokusai and more. I designed, developed and published it end to end under Artic Game Studio.",
+        points: [
+          "Released on the App Store and Google Play",
+          "Web builds on Playgama, CrazyGames and Yandex Games",
+          "Multi-language support, including Arabic (RTL)",
+          "Daily art quiz, museum collection and Open Gallery for living artists"
+        ],
+        appStore: "App Store",
+        googlePlay: "Google Play",
+        web: "Play on Web"
+      },
       categories: {
         buildings: "Buildings",
         fruits: "Fruits",
@@ -47,6 +63,7 @@ export const translations = {
     },
     entry: {
       hint: "BAŞLAMAK İÇİN X'E BASIN",
+      hintTouch: "BAŞLAMAK İÇİN X'E DOKUN",
       epilepsy1: "GEÇMİŞTE NÖBET VEYA EPİLEPSİ ÖYKÜNÜZ VARSA KULLANMADAN ÖNCE BİR DOKTORA DANIŞIN.",
       epilepsy2: "BELİRLİ IŞIK DESENLERİ, DAHA ÖNCE BÖYLE BİR ÖYKÜSÜ OLMAYAN KİŞİLERDE BİLE NÖBETLERİ TETİKLEYEBİLİR."
     },
@@ -54,6 +71,21 @@ export const translations = {
       title: "İŞLER",
       colorize: "RENDERIMI RENKLENDİR",
       thanks: "TEŞEKKÜRLER",
+      swipeHint: "Kaydır veya oklara dokun",
+      open: "Aç",
+      frameAgent: {
+        tag: "Kendi Oyunum · Solo Geliştirici",
+        desc: "Dünyaca ünlü tabloların içinde kamufle olmuş minik bir dedektif ajanı aradığın bir gizli obje oyunu — Van Gogh, Vermeer, Hokusai ve daha fazlası. Artic Game Studio çatısı altında tasarımından geliştirmesine ve yayınına kadar baştan sona kendim yaptım.",
+        points: [
+          "App Store ve Google Play'de yayında",
+          "Playgama, CrazyGames ve Yandex Games için web sürümleri",
+          "Arapça (RTL) dahil çoklu dil desteği",
+          "Günlük sanat quiz'i, müze koleksiyonu ve yaşayan sanatçılar için Açık Galeri"
+        ],
+        appStore: "App Store",
+        googlePlay: "Google Play",
+        web: "Web'de Oyna"
+      },
       categories: {
         buildings: "Binalar",
         fruits: "Meyveler",

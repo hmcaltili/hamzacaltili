@@ -15,6 +15,12 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const t = translations[lang];
+  const isTouch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isMenuOpen]);
 
   const handleEnter = () => setHasEntered(true);
 
@@ -43,10 +49,32 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
   // Süre: %0'dan %100'e 6 saniyede (6000ms). Toplam gidiş dönüş döngü 12s.
   const speed = 100 / 6000;
 
+  // Mobilde görsel makineye zoom'lu; tarama sadece makinenin olduğu aralıkta gezsin
+  const rangeRef = useRef({ min: 0, max: 100 });
+  useEffect(() => {
+    const updateRange = () => {
+      rangeRef.current = window.innerWidth <= 768 ? { min: 29, max: 71 } : { min: 0, max: 100 };
+    };
+    updateRange();
+    window.addEventListener('resize', updateRange);
+    return () => window.removeEventListener('resize', updateRange);
+  }, []);
+
   const updateVisuals = (pos: number) => {
     if (imgTopRef.current) {
       imgTopRef.current.style.clipPath = `inset(0 0 0 ${pos}%)`;
     }
+    if (scannerRef.current) {
+      scannerRef.current.style.left = `${pos}%`;
+    }
+
+    // Logo silme efekti, çizginin EKRANDAKİ konumunu takip etsin (mobil zoom için)
+    let screenPos = pos;
+    if (scannerRef.current && rangeRef.current.min > 0) {
+      const r = scannerRef.current.getBoundingClientRect();
+      screenPos = Math.max(0, Math.min(100, (r.left / window.innerWidth) * 100));
+    }
+    pos = screenPos;
 
     // Logo Katmanları için Dual-Clipping (İkili Kırpma)
     if (logoTopRef.current) {
@@ -58,9 +86,6 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
       logoBottomRef.current.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
     }
 
-    if (scannerRef.current) {
-      scannerRef.current.style.left = `${pos}%`;
-    }
   };
 
   const animate = (time: number) => {
@@ -70,11 +95,12 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
         const deltaTime = time - lastTimeRef.current;
         let nextPos = posRef.current + (directionRef.current * speed * deltaTime);
 
-        if (nextPos >= 100) {
-          nextPos = 100;
+        const { min, max } = rangeRef.current;
+        if (nextPos >= max) {
+          nextPos = max;
           directionRef.current = -1;
-        } else if (nextPos <= 0) {
-          nextPos = 0;
+        } else if (nextPos <= min) {
+          nextPos = min;
           directionRef.current = 1;
         }
 
@@ -162,6 +188,26 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
     }
   };
 
+  // Dokunmatik: makinenin üzerinde parmakla sürükleyince tarama çizgisi takip etsin
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const stack = scannerRef.current?.parentElement;
+    if (!stack) return;
+    const rect = stack.getBoundingClientRect();
+    const x = e.touches[0].clientX - rect.left;
+    const { min, max } = rangeRef.current;
+    const percentage = Math.max(min, Math.min(max, (x / rect.width) * 100));
+    isHoveringRef.current = true;
+    posRef.current = percentage;
+    updateVisuals(percentage);
+    if (!isManual) setIsManual(true);
+  };
+
+  const handleTouchEnd = () => {
+    isHoveringRef.current = false;
+    setIsManual(false);
+    lastTimeRef.current = performance.now();
+  };
+
   const handleMouseLeave = () => {
     isHoveringRef.current = false;
     setIsManual(false);
@@ -175,7 +221,7 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
       {!hasEntered && (
         <div className="entry-overlay">
           <div className="entry-content">
-            <div className="entry-hint">{t.entry.hint}</div>
+            <div className="entry-hint">{isTouch ? t.entry.hintTouch : t.entry.hint}</div>
             <div className="playstation-input">
               <div id="cross-input">
                 <div id="cross-title">CROSS</div>
@@ -218,11 +264,11 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
             </div>
           </div>
 
-          <div className="burger-menu" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button className="burger-menu" aria-label="Menu" aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(!isMenuOpen)}>
             <div className={`burger-line ${isMenuOpen ? 'open' : ''}`}></div>
             <div className={`burger-line ${isMenuOpen ? 'open' : ''}`}></div>
             <div className={`burger-line ${isMenuOpen ? 'open' : ''}`}></div>
-          </div>
+          </button>
 
           <AnimatePresence>
             {isMenuOpen && (
@@ -238,6 +284,16 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
                   <a href="#about" onClick={() => setIsMenuOpen(false)}>{t.nav.about}</a>
                   <a href="#contact" onClick={() => setIsMenuOpen(false)}>{t.nav.contact}</a>
                   <div className="mobile-menu-divider" />
+                  <div className="mobile-contact">
+                    <a href="mailto:hamzaal300@gmail.com">hamzaal300@gmail.com</a>
+                    <a href="tel:+905342773404">+90 534 277 34 04</a>
+                    <a href="https://linkedin.com/in/hamza-çaltılı" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  </div>
+                  <div className="language-switcher mobile-lang">
+                    <button className={`lang-btn ${lang === 'tr' ? 'active' : ''}`} onClick={() => setLang('tr')}>TR</button>
+                    <span className="lang-divider">/</span>
+                    <button className={`lang-btn ${lang === 'en' ? 'active' : ''}`} onClick={() => setLang('en')}>EN</button>
+                  </div>
                   <a 
                     href="/CV/Hamza_Caltili_CV.pdf" 
                     download="Hamza_Caltili_CV.pdf" 
@@ -312,7 +368,7 @@ export const UIOverlay = ({ lang, setLang }: UIOverlayProps) => {
           </div>
         </header>
 
-        <main className="ui-main image-stack-container" ref={containerRef} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+        <main className="ui-main image-stack-container" ref={containerRef} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} onTouchStart={handleTouchMove} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
           <div className="image-stack">
             <img src="/img4.png" alt="Portfolio 4" className="stacked-image img-bottom" />
             <img ref={imgTopRef} src="/img1.png" alt="Portfolio 1" className="stacked-image img-top" />

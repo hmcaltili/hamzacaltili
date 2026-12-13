@@ -2543,3 +2543,116 @@ canvas {
     min-width: 0;
   }
 }
+
+/* =============================================
+   WORK FİLTRE ÇİPLERİ
+   ============================================= */
+
+.featured-works-container .featured-works-title + .work-filters {
+  margin-top: -2rem;
+}
+
+.work-filters {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.04);
+  max-width: 100%;
+}
+
+.work-filter {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 0 1.1rem;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.work-filter:hover {
+  color: #fff;
+}
+
+.work-filter.active {
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+}
+
+.work-empty {
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+  padding: 0 1rem;
+}
+
+/* Frame Agent: liste başarısı */
+.fa-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(243, 217, 139, 0.25);
+  background: rgba(243, 217, 139, 0.06);
+}
+
+.fa-charts-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #f3d98b;
+  letter-spacing: 0.02em;
+}
+
+.fa-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fa-country {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 768px) {
+  .featured-works-container .featured-works-title + .work-filters {
+    margin-top: -0.75rem;
+  }
+
+  .work-filters {
+    width: 100%;
+  }
+
+  .work-filter {
+    flex: 1 1 auto;
+    padding: 0 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .fa-charts {
+    align-items: center;
+    text-align: center;
+  }
+
+  .fa-countries {
+    justify-content: center;
+  }
+}

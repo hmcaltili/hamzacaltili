@@ -24,15 +24,24 @@ export const translations = {
       frameAgent: {
         tag: "My Game · Solo Developer",
         desc: "A hidden-object game where you hunt a tiny camouflaged detective agent inside world-famous paintings — Van Gogh, Vermeer, Hokusai and more. I designed, developed and published it end to end under Artic Game Studio.",
+        chartsTitle: "Top 25 · Paid Games",
+        countries: ["Türkiye", "Germany", "Austria", "Italy", "France"],
         points: [
+          "Entered the Top 25 Paid Games charts in Türkiye, Germany, Austria, Italy and France",
+          "Collaborations with influencers, art content creators and historians",
           "Released on the App Store and Google Play",
-          "Web builds on Playgama, CrazyGames and Yandex Games",
           "Multi-language support, including Arabic (RTL)",
           "Daily art quiz, museum collection and Open Gallery for living artists"
         ],
         appStore: "App Store",
-        googlePlay: "Google Play",
-        web: "Play on Web"
+        googlePlay: "Google Play"
+      },
+      filters: {
+        all: "All",
+        twoD: "2D",
+        threeD: "3D",
+        graphic: "Graphic Design",
+        soon: "Graphic design works are coming soon."
       },
       categories: {
         buildings: "Buildings",
@@ -78,15 +87,24 @@ export const translations = {
       frameAgent: {
         tag: "Kendi Oyunum · Solo Geliştirici",
         desc: "Dünyaca ünlü tabloların içinde kamufle olmuş minik bir dedektif ajanı aradığın bir gizli obje oyunu — Van Gogh, Vermeer, Hokusai ve daha fazlası. Artic Game Studio çatısı altında tasarımından geliştirmesine ve yayınına kadar baştan sona kendim yaptım.",
+        chartsTitle: "Top 25 · Ücretli Oyunlar",
+        countries: ["Türkiye", "Almanya", "Avusturya", "İtalya", "Fransa"],
         points: [
+          "Türkiye, Almanya, Avusturya, İtalya ve Fransa'da Ücretli Oyunlar Top 25 listesine girdi",
+          "Influencer'lar, sanat içerik üreticileri ve tarihçilerle iş birlikleri",
           "App Store ve Google Play'de yayında",
-          "Playgama, CrazyGames ve Yandex Games için web sürümleri",
           "Arapça (RTL) dahil çoklu dil desteği",
           "Günlük sanat quiz'i, müze koleksiyonu ve yaşayan sanatçılar için Açık Galeri"
         ],
         appStore: "App Store",
-        googlePlay: "Google Play",
-        web: "Web'de Oyna"
+        googlePlay: "Google Play"
+      },
+      filters: {
+        all: "Tümü",
+        twoD: "2D",
+        threeD: "3D",
+        graphic: "Grafik Tasarım",
+        soon: "Grafik tasarım çalışmaları yakında burada."
       },
       categories: {
         buildings: "Binalar",

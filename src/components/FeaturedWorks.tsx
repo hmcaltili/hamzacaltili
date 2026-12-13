@@ -9,24 +9,26 @@ interface Project {
   bgColor: string;
   logo: string;
   cover?: boolean;
+  category: '2d' | '3d' | 'graphic';
 }
 
+type Filter = 'all' | '2d' | '3d' | 'graphic';
+
 const projects: Project[] = [
-  { id: 9, title: 'Frame Agent', bgColor: '#1b1a10', logo: '/frameagent/icon.jpg', cover: true },
-  { id: 4, title: 'İbraş', bgColor: '#1a0a00', logo: '/logo/4.png' },
-  { id: 8, title: 'Unity Asset Store', bgColor: '#101010', logo: '/logo/UnityAssetStore.png' },
-  { id: 7, title: 'Molecube', bgColor: '#141400', logo: '/logo/Molecube.png' },
-  { id: 6, title: 'Célenoir', bgColor: '#0a0a1a', logo: '/logo/Celenoir.png' },
-  { id: 5, title: 'Takeover', bgColor: '#1a000a', logo: '/logo/Takeover.png' },
-  { id: 3, title: 'Bionluk', bgColor: '#0a0b14', logo: '/logo/3.png' },
-  { id: 2, title: 'Gamestein', bgColor: '#0d0014', logo: '/logo/2.png' },
-  { id: 1, title: 'UES', bgColor: '#0a0a1a', logo: '/logo/1.png' },
+  { id: 9, title: 'Frame Agent', bgColor: '#1b1a10', logo: '/frameagent/icon.jpg', cover: true, category: '2d' },
+  { id: 4, title: 'İbraş', bgColor: '#1a0a00', logo: '/logo/4.png', category: '3d' },
+  { id: 8, title: 'Unity Asset Store', bgColor: '#101010', logo: '/logo/UnityAssetStore.png', category: '3d' },
+  { id: 7, title: 'Molecube', bgColor: '#141400', logo: '/logo/Molecube.png', category: '3d' },
+  { id: 6, title: 'Célenoir', bgColor: '#0a0a1a', logo: '/logo/Celenoir.png', category: '3d' },
+  { id: 5, title: 'Takeover', bgColor: '#1a000a', logo: '/logo/Takeover.png', category: '3d' },
+  { id: 3, title: 'Bionluk', bgColor: '#0a0b14', logo: '/logo/3.png', category: '3d' },
+  { id: 2, title: 'Gamestein', bgColor: '#0d0014', logo: '/logo/2.png', category: '3d' },
+  { id: 1, title: 'UES', bgColor: '#0a0a1a', logo: '/logo/1.png', category: '3d' },
 ];
 
 const FRAME_AGENT_LINKS = {
   appStore: 'https://apps.apple.com/app/frame-agent-hidden-objects/id6814467983',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.articgamestudio.frameagent',
-  web: 'https://playgama.com/game/frame-agent-hidden-object-puzzle',
 };
 
 const projectLinks: Record<number, string> = {
@@ -62,6 +64,12 @@ function FrameAgentDetail({ lang }: { lang: Lang }) {
       <div className="fa-info">
         <span className="fa-tag">{fa.tag}</span>
         <p className="fa-desc">{fa.desc}</p>
+        <div className="fa-charts">
+          <span className="fa-charts-title">🏆 {fa.chartsTitle}</span>
+          <div className="fa-countries">
+            {fa.countries.map((c) => <span key={c} className="fa-country">{c}</span>)}
+          </div>
+        </div>
         <ul className="fa-points">
           {fa.points.map((pt) => <li key={pt}>{pt}</li>)}
         </ul>
@@ -73,10 +81,6 @@ function FrameAgentDetail({ lang }: { lang: Lang }) {
           <a href={FRAME_AGENT_LINKS.googlePlay} target="_blank" rel="noopener noreferrer" className="fa-store-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.8-9.8L3.6 2.2zm10.6 10.6 2.9 2.9-11.6 6.6c-.3.2-.7.2-1 .1l9.7-9.6zm0-1.6L4.5 1.6c.3-.1.7-.1 1 .1l11.6 6.6-2.9 2.9zm3.8-2.2 3.3 1.9c.9.5.9 1.8 0 2.3L18 15.1 14.9 12 18 9z"/></svg>
             {fa.googlePlay}
-          </a>
-          <a href={FRAME_AGENT_LINKS.web} target="_blank" rel="noopener noreferrer" className="fa-store-btn fa-store-btn--ghost">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            {fa.web}
           </a>
         </div>
       </div>
@@ -234,6 +238,13 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [mobileStackIndex, setMobileStackIndex] = useState(0);
   const justDraggedRef = useRef(false);
+  const [filter, setFilter] = useState<Filter>('all');
+  const visible = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
+
+  const changeFilter = (f: Filter) => {
+    setFilter(f);
+    setMobileStackIndex(0);
+  };
 
   const t = translations[lang];
 
@@ -262,7 +273,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
     };
   }, [selectedProject]);
 
-  const goTo = (i: number) => setMobileStackIndex(Math.max(0, Math.min(projects.length - 1, i)));
+  const goTo = (i: number) => setMobileStackIndex(Math.max(0, Math.min(visible.length - 1, i)));
 
   const handleCardClick = (project: Project, index: number) => {
     if (justDraggedRef.current) return;
@@ -278,7 +289,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
     justDraggedRef.current = true;
     setTimeout(() => { justDraggedRef.current = false; }, 80);
     const threshold = 40;
-    if (info.offset.x < -threshold && mobileStackIndex < projects.length - 1) {
+    if (info.offset.x < -threshold && mobileStackIndex < visible.length - 1) {
       setMobileStackIndex(prev => prev + 1);
     } else if (info.offset.x > threshold && mobileStackIndex > 0) {
       setMobileStackIndex(prev => prev - 1);
@@ -299,8 +310,32 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
             {t.work.title}
           </motion.h2>
 
-          <div className={`card-stack-wrapper ${isMobile ? 'mobile-stack' : ''}`}>
-            {projects.map((project, index) => {
+          <div className="work-filters" role="tablist">
+            {([
+              ['all', t.work.filters.all],
+              ['2d', t.work.filters.twoD],
+              ['3d', t.work.filters.threeD],
+              ['graphic', t.work.filters.graphic],
+            ] as [Filter, string][]).map(([key, label]) => (
+              <button
+                key={key}
+                role="tab"
+                aria-selected={filter === key}
+                className={`work-filter ${filter === key ? 'active' : ''}`}
+                onClick={() => changeFilter(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {visible.length === 0 && (
+            <p className="work-empty">{t.work.filters.soon}</p>
+          )}
+
+          {visible.length > 0 && (
+          <div key={filter} className={`card-stack-wrapper ${isMobile ? 'mobile-stack' : ''}`}>
+            {visible.map((project, index) => {
               const isCurrent = index === mobileStackIndex;
               const isPast = index < mobileStackIndex;
               const diff = index - mobileStackIndex;
@@ -317,7 +352,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                     x: diff * 20,
                     scale: isCurrent ? 1 : 0.9,
                     opacity: isPast ? 0 : 1 - (Math.abs(diff) * 0.15),
-                    zIndex: projects.length - index + (isCurrent ? 100 : 0),
+                    zIndex: visible.length - index + (isCurrent ? 100 : 0),
                     rotateZ: isCurrent ? -5 : -10,
                   } : {}}
                   transition={{ duration: 0.5, delay: isMobile ? 0 : index * 0.08 }}
@@ -326,7 +361,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                   style={{
                     backgroundColor: project.bgColor,
                     marginLeft: !isMobile ? (index === 0 ? 0 : '-60px') : '0',
-                    zIndex: projects.length - index,
+                    zIndex: visible.length - index,
                     cursor: 'pointer',
                     position: isMobile ? 'absolute' : 'relative',
                   }}
@@ -350,8 +385,9 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
               );
             })}
           </div>
+          )}
 
-          {isMobile && (
+          {isMobile && visible.length > 0 && (
             <div className="stack-pager">
               <button
                 className="stack-arrow"
@@ -362,12 +398,12 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
               </button>
               <div className="stack-pager-center">
-                <button className="stack-current-title" onClick={() => setSelectedProject(projects[mobileStackIndex])}>
-                  {projects[mobileStackIndex].title}
+                <button className="stack-current-title" onClick={() => setSelectedProject(visible[mobileStackIndex])}>
+                  {visible[mobileStackIndex].title}
                   <span className="stack-open-label">{t.work.open} ↗</span>
                 </button>
                 <div className="stack-dots">
-                  {projects.map((p, i) => (
+                  {visible.map((p, i) => (
                     <button
                       key={p.id}
                       className={`stack-dot ${i === mobileStackIndex ? 'active' : ''}`}
@@ -380,7 +416,7 @@ export function FeaturedWorks({ lang }: FeaturedWorksProps) {
               <button
                 className="stack-arrow"
                 onClick={() => goTo(mobileStackIndex + 1)}
-                disabled={mobileStackIndex === projects.length - 1}
+                disabled={mobileStackIndex === visible.length - 1}
                 aria-label="Next"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
